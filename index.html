@@ -135,7 +135,7 @@ const DF={f:{i:.05,s:.6,b:-.4,n:1.2},n:{i:.2,s:.35,b:0,n:.5},d:{i:.45,s:.15,b:.5
 const SPN={b4:'paquito',c1:'pelleja',o10:'perica',o5:'pablo',o11:'tuerto',m3:'andorra',m2:'malilla'};
 let SC=[0,0],dealer=0,H={h:[],tr:[],W:[0,0]},W=null,N=2,R=2,NP=4,D=DF.n,SPL=['m2'];
 const sleep=ms=>new Promise(r=>setTimeout(r,ms)),wait=()=>new Promise(r=>W=r),team=p=>p%2;
-const CN=['Pili','Álvaro','Don Paco','Doña Pepa','Luni','Manolo','Chucho','Padre Anselmo','Sor Lucía','El Alcalde','El Tío Roque','Don Federico','Doña Carmen','Agente Marta','Agente Diego'],CH=[];let TL='';
+const CN=['Pili','Álvaro','Don Paco','Doña Pepa','Luni','Manolo','El Moreno','Padre Anselmo','Sor Lucía','El Alcalde','El Tío Roque','Don Federico','Doña Carmen','Agente Marta','Agente Diego'],CH=[];let TL='';
 const nm=p=>p==0?'Tú':CN[CH[p]];
 const key=c=>{const k=c.s+c.r;if(SPL.includes(k))return k;const m='m'+c.r;return c.s==H.m.s&&SPL.includes(m)?m:''};
 const sp=c=>SPL.indexOf(key(c)),val=c=>c.s==H.m.s||sp(c)>=0;
@@ -299,10 +299,10 @@ const loadSt=()=>{try{return JSON.parse(localStorage.getItem(LS))||{games:[],cha
 const saveSt=s=>{try{localStorage.setItem(LS,JSON.stringify(s))}catch(e){}};
 function recordGame(win){const s=loadSt();s.games.unshift({f:new Date().toLocaleDateString('es-ES'),m:TL||(N+' vs '+N),sc:SC[0]+'–'+SC[1],w:win?1:0});s.games=s.games.slice(0,30);saveSt(s)}
 function recordChamp(win){const s=loadSt();s.champs++;if(win)s.champWins++;saveSt(s)}
-function statsHTML(){const s=loadSt(),g=s.games;if(!g.length)return '<div class="md"><b>Tus estadísticas</b><div>Aún no has jugado ninguna partida. ¡A por la primera!</div></div>';
+function statsHTML(){const s=loadSt(),g=s.games;if(!g.length)return '<div class="md"><b>Tus estadísticas</b> <small>(v1.1)</small><div>Aún no has jugado ninguna partida. ¡A por la primera!</div></div>';
  const wins=g.filter(x=>x.w).length;let streak=0;for(const x of g){if(x.w)streak++;else break}
  const rows=g.slice(0,8).map(x=>`<div>${x.w?'✅':'❌'} ${x.f} · ${x.m} · ${x.sc}</div>`).join('');
- return `<div class="md"><b>Tus estadísticas</b><div>Partidas: <b>${g.length}</b> · Ganadas: <b>${wins}</b> (${Math.round(wins/g.length*100)}%) · Racha actual: <b>${streak}</b><br>Campeonatos: <b>${s.champs}</b> · Títulos: <b>${s.champWins} 🏆</b></div><div style="text-align:left;font-size:14px"><b>Últimas partidas</b>${rows}</div><button class="g" onclick="if(confirm('¿Borrar todas las estadísticas?')){localStorage.removeItem('${LS}');render()}">Borrar estadísticas</button></div>`}
+ return `<div class="md"><b>Tus estadísticas</b> <small>(v1.1)</small><div>Partidas: <b>${g.length}</b> · Ganadas: <b>${wins}</b> (${Math.round(wins/g.length*100)}%) · Racha actual: <b>${streak}</b><br>Campeonatos: <b>${s.champs}</b> · Títulos: <b>${s.champWins} 🏆</b></div><div style="text-align:left;font-size:14px"><b>Últimas partidas</b>${rows}</div><button class="g" onclick="if(confirm('¿Borrar todas las estadísticas?')){localStorage.removeItem('${LS}');render()}">Borrar estadísticas</button></div>`}
 
 render();main();
 </script>
